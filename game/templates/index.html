@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Scramble Solver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="theme-light">
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Word Scramble Solver</p>
+        <h1>Find every valid word hiding inside your letters.</h1>
+        <p class="hero-text">
+          Enter scrambled letters, search the dictionary, and review the best matches sorted by length.
+        </p>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+        <span id="themeToggleLabel">Dark mode</span>
+      </button>
+    </section>
+
+    <section class="solver-card">
+      <form id="solverForm" class="solver-form" autocomplete="off">
+        <label class="field-label" for="lettersInput">Scrambled letters</label>
+        <div class="input-row">
+          <input
+            id="lettersInput"
+            name="letters"
+            type="text"
+            inputmode="latin"
+            placeholder="Example: cta"
+            maxlength="32"
+            aria-describedby="helperText"
+          />
+          <button id="searchBtn" class="primary-btn" type="submit">
+            <span class="btn-text">Search</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p id="helperText" class="helper-text">Use letters only. The solver ignores spaces and punctuation.</p>
+        <div class="actions-row">
+          <button id="clearBtn" class="secondary-btn" type="button">Clear</button>
+          <p id="statusText" class="status-text" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-card">
+      <div class="results-header">
+        <h2>Results</h2>
+        <span id="resultCount" class="result-count">0 words</span>
+      </div>
+      <div id="loadingState" class="loading-state hidden" aria-live="polite">
+        <div class="loader" aria-hidden="true"></div>
+        <p>Searching the dictionary...</p>
+      </div>
+      <div id="errorState" class="message-box error-box hidden"></div>
+      <div id="emptyState" class="message-box empty-box">
+        Enter some letters and press Search to see matching words.
+      </div>
+      <div id="resultsGrid" class="results-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
